@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Achese dena paper OKK jii 💗</title>
+
+<style>
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(-45deg, #fbc2eb, #a6c1ee, #fda085, #f6d365);
+    background-size: 400% 400%;
+    animation: gradientBG 8s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+  }
+
+  @keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .card {
+    background: white;
+    width: 380px;
+    padding: 25px;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    animation: fadeIn 1.2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    color: #6a1b9a;
+    margin-bottom: 10px;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+
+  button {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 20px;
+    background: #6a1b9a;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  button:hover {
+    background: #4a148c;
+  }
+
+  .shake {
+    animation: shake 0.4s;
+  }
+
+  @keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+  }
+
+  .success {
+    display: none;
+    margin-top: 15px;
+    color: green;
+    font-weight: bold;
+  }
+
+  .slideshow {
+    display: none;
+    margin-top: 15px;
+  }
+
+  .slideshow img {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .emoji {
+    font-size: 22px;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+
+  canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="card" id="card">
+  <h1>😘😘 Kholo Zara </h1>
+  <p>Apna subhh naam likho jii</p>
+  <p>Khali jagah bharo jii</p>
+
+  <input type="text" id="name" placeholder="Your name">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="unlock()">Dekho kya haiiii</button>
+
+  <div class="success" id="successMsg"></div>
+
+  <div class="slideshow" id="slideshow">
+    <img id="slide" src="">
+  </div>
+
+  <p class="emoji">💖 📚 ✨ 🌸</p>
+</div>
+
+
+<script>
+  const correctPassword = "AmitAkankcha";
+
+  const images = [
+    "i4.png"
+  ];
+
+  let index = 0;
+
+  function unlock() {
+    const name = document.getElementById("name").value;
+    const pass = document.getElementById("password").value;
+    const card = document.getElementById("card");
+
+    if (pass === correctPassword && name !== "") {
+      
+
+      document.getElementById("successMsg").style.display = "block";
+      document.getElementById("successMsg").innerHTML =
+        `🌟 Achese Dena Aap ${name}! 🌟<br>Aurr araam se chill mindset se jana thikk n 💖`;
+
+      document.getElementById("slideshow").style.display = "block";
+      startSlideshow();
+      startConfetti();
+    } else {
+      card.classList.add("shake");
+      setTimeout(() => card.classList.remove("shake"), 400);
+    }
+  }
+
+  function startSlideshow() {
+    const slide = document.getElementById("slide");
+    slide.src = images[index];
+    setInterval(() => {
+      index = (index + 1) % images.length;
+      slide.src = images[index];
+    }, 2000);
+  }
+
+//   // Confetti animation
+//   const canvas = document.getElementById("confetti");
+//   const ctx = canvas.getContext("2d");
+//   canvas.width = window.innerWidth;
+//   canvas.height = window.innerHeight;
+
+//   const confetti = [];
+
+//   function startConfetti() {
+//     for (let i = 0; i < 200; i++) {
+//       confetti.push({
+//         x: Math.random() * canvas.width,
+//         y: Math.random() * canvas.height,
+//         r: Math.random() * 6 + 2,
+//         d: Math.random() * 5 + 1
+//       });
+//     }
+//     drawConfetti();
+//   }
+
+//   function drawConfetti() {
+//     ctx.clearRect(0, 0, canvas.width, canvas.height);
+//     ctx.fillStyle = "rgba(255,0,150,0.8)";
+//     confetti.forEach(c => {
+//       ctx.beginPath();
+//       ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+//       ctx.fill();
+//       c.y += c.d;
+//       if (c.y > canvas.height) c.y = 0;
+//     });
+//     requestAnimationFrame(drawConfetti);
+//   }
+</script>
+
+</body>
+</html>
